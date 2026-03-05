@@ -21,8 +21,8 @@ const Home = () => {
   };
 
   const moveButton = () => {
-    const randomX = Math.random() * 300 - 150;
-    const randomY = Math.random() * 300 - 150;
+    const randomX = Math.random() * 200 - 100;
+    const randomY = Math.random() * 200 - 100;
 
     setPosition({
       x: randomX,
@@ -38,6 +38,7 @@ const Home = () => {
       <Promises />
       
       <footer className="h-screen flex flex-col items-center justify-center bg-white relative z-10">
+        
         <motion.div whileInView={{ scale: [0.9, 1.1, 1] }}>
           <Heart size={64} className="text-rose-500 fill-rose-500 mb-8" />
         </motion.div>
@@ -46,7 +47,7 @@ const Home = () => {
           Will you forgive me 🥺
         </h2>
 
-        <div className="flex gap-6 relative">
+        <div className="flex flex-col items-center gap-6 relative">
 
           {/* YES BUTTON */}
           <motion.button 
