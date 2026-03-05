@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Aura from '../components/Aura';
 import Hero from '../components/Hero';
 import Letter from '../components/Letter';
@@ -8,12 +8,25 @@ import { Heart, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const Home = () => {
+
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+
   const handleForgive = () => {
     confetti({
       particleCount: 150,
       spread: 70,
       origin: { y: 0.6 },
       colors: ['#fb7185', '#ffffff']
+    });
+  };
+
+  const moveButton = () => {
+    const randomX = Math.random() * 300 - 150;
+    const randomY = Math.random() * 300 - 150;
+
+    setPosition({
+      x: randomX,
+      y: randomY
     });
   };
 
@@ -28,15 +41,34 @@ const Home = () => {
         <motion.div whileInView={{ scale: [0.9, 1.1, 1] }}>
           <Heart size={64} className="text-rose-500 fill-rose-500 mb-8" />
         </motion.div>
-        <h2 className="text-4xl font-serif mb-12 text-slate-800">Will you forgive me 🥺</h2>
-        <motion.button 
-          whileHover={{ scale: 1.05 }} 
-          whileTap={{ scale: 0.95 }}
-          onClick={handleForgive}
-          className="px-16 py-6 bg-slate-900 text-white rounded-full font-bold shadow-2xl"
-        >
-          YES, I FORGIVE YOU <Sparkles className="inline ml-2" />
-        </motion.button>
+
+        <h2 className="text-4xl font-serif mb-12 text-slate-800">
+          Will you forgive me 🥺
+        </h2>
+
+        <div className="flex gap-6 relative">
+
+          {/* YES BUTTON */}
+          <motion.button 
+            whileHover={{ scale: 1.05 }} 
+            whileTap={{ scale: 0.95 }}
+            onClick={handleForgive}
+            className="px-16 py-6 bg-slate-900 text-white rounded-full font-bold shadow-2xl"
+          >
+            YES, I FORGIVE YOU <Sparkles className="inline ml-2" />
+          </motion.button>
+
+          {/* NO BUTTON */}
+          <motion.button
+            animate={{ x: position.x, y: position.y }}
+            onMouseEnter={moveButton}
+            className="px-16 py-6 bg-rose-400 text-white rounded-full font-bold shadow-2xl"
+          >
+            NO 😢
+          </motion.button>
+
+        </div>
+
       </footer>
     </main>
   );
